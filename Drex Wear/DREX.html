@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Drex Wear</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Montserrat',sans-serif;
+}
+
+body{
+background:black;
+color:white;
+}
+
+/* NAVBAR */
+
+.navbar{
+width:100%;
+height:80px;
+background:black;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 60px;
+border-bottom:1px solid #1f1f1f;
+position:fixed;
+top:0;
+left:0;
+z-index:999;
+}
+
+.logo{
+font-size:30px;
+font-weight:800;
+letter-spacing:4px;
+}
+
+.nav-links{
+display:flex;
+gap:35px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+font-size:14px;
+letter-spacing:2px;
+text-transform:uppercase;
+}
+
+.cart-icon{
+color:white;
+text-decoration:none;
+font-size:22px;
+}
+
+/* HERO */
+
+.hero{
+height:60vh;
+background:url('https://i.pinimg.com/736x/28/aa/79/28aa796f8af20e6e2cf2181e00719c26.jpg') center/cover;
+margin-top:85px;
+position:relative;
+overflow:hidden;
+}
+
+.hero img{
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:.45;
+}
+
+.overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(to top,black,transparent);
+}
+
+.hero-content{
+position:absolute;
+bottom:100px;
+left:70px;
+z-index:2;
+}
+
+.hero-content h1{
+font-size:90px;
+font-weight:800;
+letter-spacing:6px;
+}
+
+.hero-content p{
+margin-top:20px;
+font-size:18px;
+color:#cfcfcf;
+letter-spacing:2px;
+}
+
+.hero-content button{
+margin-top:30px;
+padding:16px 40px;
+border:none;
+background:white;
+color:black;
+font-weight:700;
+cursor:pointer;
+}
+
+/* PRODUCTS */
+
+.section{
+padding:100px 70px;
+}
+
+.section-title{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:50px;
+}
+
+.section-title h2{
+font-size:40px;
+letter-spacing:3px;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:30px;
+}
+
+.product-link{
+text-decoration:none;
+color:white;
+display:block;
+}
+
+.product-card{
+background:#0d0d0d;
+border:1px solid #1f1f1f;
+overflow:hidden;
+transition:.3s;
+}
+
+.product-card:hover{
+transform:translateY(-8px);
+}
+
+.product-img{
+width:100%;
+height:420px;
+overflow:hidden;
+}
+
+.product-img img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.5s;
+}
+
+.product-card:hover img{
+transform:scale(1.08);
+}
+
+.product-info{
+padding:25px;
+}
+
+.product-info h3{
+font-size:18px;
+margin-bottom:10px;
+}
+
+.product-info p{
+color:#999;
+margin-bottom:15px;
+}
+
+.price{
+font-size:22px;
+font-weight:700;
+}
+
+/* FOOTER */
+
+footer{
+padding:80px 70px;
+border-top:1px solid #1a1a1a;
+}
+
+footer h1{
+font-size:50px;
+letter-spacing:5px;
+text-align:center;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.products{
+grid-template-columns:1fr;
+}
+
+.hero-content h1{
+font-size:50px;
+}
+
+.nav-links{
+display:none;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+<div class="logo">
+DREX WEAR
+</div>
+
+<nav class="nav-links">
+<a href="#">Triko</a>
+<a href="#">T-Shirt</a>
+<a href="#">Polo Yaka</a>
+<a href="#">Baggy Eşofman</a>
+</nav>
+
+<div class="icons">
+
+<a href="cart.html">🛒</a>
+
+<a href="#" onclick="logout()">Çıkış</a>
+
+</div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<!-- BANNERI SEN EKLE -->
+
+<img src="banner.jpg">
+
+<div class="overlay"></div>
+
+<div class="hero-content">
+
+<h1>DREX WEAR</h1>
+
+<p>BU YAZ KALİTENİN TADINI ÇIKAR</p>
+
+<button>ALIŞVERİE BAŞLA</button>
+
+</div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="section">
+
+<div class="section-title">
+<h2>SAHİLE AKMALIK</h2>
+</div>
+
+<div class="products">
+
+<!-- PRODUCT 1 -->
+
+<a href="product1.html" class="product-link">
+
+<div class="product-card">
+
+<div class="product-img">
+<img src="1.jpg">
+</div>
+
+<div class="product-info">
+
+<h3>Mavi Premium T-Shirt</h3>
+
+<p>T-Shirt</p>
+
+<div class="price">₺400</div>
+
+</div>
+
+</div>
+
+</a>
+
+<!-- PRODUCT 2 -->
+
+<a href="product2.html" class="product-link">
+
+<div class="product-card">
+
+<div class="product-img">
+<img src="2.jpg">
+</div>
+
+<div class="product-info">
+
+<h3>Avva Premium T-Shirt</h3>
+
+<p>T-Shirt</p>
+
+<div class="price">₺400</div>
+
+</div>
+
+</div>
+
+</a>
+
+<!-- PRODUCT 3 -->
+
+<a href="product3.html" class="product-link">
+
+<div class="product-card">
+
+<div class="product-img">
+<img src="3.jpg">
+</div>
+
+<div class="product-info">
+
+<h3>Adidas Premium T-Shirt</h3>
+
+<p>T-Shirt</p>
+
+<div class="price">₺400</div>
+
+</div>
+
+</div>
+
+</a>
+
+<!-- PRODUCT 4 -->
+
+<a href="product4.html" class="product-link">
+
+<div class="product-card">
+
+<div class="product-img">
+<img src="4.jpg">
+</div>
+
+<div class="product-info">
+
+<h3>Tommy Premium Polo Yaka</h3>
+
+<p>Polo Yaka</p>
+
+<div class="price">₺600</div>
+
+</div>
+
+</div>
+
+</a>
+
+<!-- PRODUCT 5 --> 
+
+<a href="product5.html" class="product-link"> 
+
+<div class="product-card">
+
+<div class="product-img">
+<img src="5.jpg"> 
+</div>
+
+<div class="product-info">
+
+<h3>Lufian Premium Polo Yaka</h3> 
+
+<p>Polo Yaka</p> 
+
+<div class="price">₺600</div> 
+
+</div>
+
+</div>
+
+</a> 
+
+<!-- PRODUCT 6 --> 
+
+<a href="product6.html" class="product-link"> 
+
+<div class="product-card">
+
+<div class="product-img">
+<img src="6.jpg"> 
+</div>
+
+<div class="product-info">
+
+<h3>Puma Premium Polo Yaka</h3> 
+
+<p>Polo Yaka</p> 
+
+<div class="price">₺600</div> 
+
+</div>
+
+</div>
+
+</a> 
+
+
+</div>
+
+</section>
+
+<footer>
+
+<h1>DREX WEAR</h1>
+<h2>      METEHAN MİKAİL YILDIZ - MUHAMMED CAN YILDIZ</h2>
+
+</footer>
+
+<script>
+function logout(){
+localStorage.removeItem("logged");
+window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

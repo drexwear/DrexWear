@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drex Product</title>
+
+<style>
+
+body{
+background:black;
+color:white;
+font-family:Arial;
+margin:0;
+padding:50px;
+}
+
+.product-page{
+display:flex;
+gap:50px;
+flex-wrap:wrap;
+}
+
+.product-image{
+flex:1;
+}
+
+.product-image img{
+width:100%;
+max-width:600px;
+}
+
+.product-info{
+flex:1;
+}
+
+h1{
+font-size:50px;
+}
+
+.price{
+font-size:30px;
+margin:20px 0;
+}
+
+select{
+width:100%;
+height:50px;
+background:#111;
+color:white;
+border:1px solid #333;
+margin-bottom:20px;
+padding:10px;
+}
+
+button{
+width:100%;
+height:55px;
+background:white;
+color:black;
+border:none;
+font-weight:bold;
+cursor:pointer;
+font-size:16px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="product-page">
+
+<div class="product-image">
+<img src="6.jpg">
+</div>
+
+<div class="product-info">
+
+<h1>Puna Premium Polo Yaka</h1>
+
+<div class="price">₺600</div>
+
+<select id="size">
+<option>S beden</option>
+<option>M beden</option>
+<option>L beden</option>
+<option>XL beden</option>
+<option>XXL beden</option>
+</select>
+
+<select id="color">
+<option>Siyah</option>
+<option>Beyaz</option>
+</select>
+
+<button onclick="addToCart()">
+SEPETE EKLE
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function addToCart(){
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+cart.push({
+
+name:"Puma Premium Polo Yaka",
+
+price:"₺600",
+
+image:"6.jpg",
+
+size:document.getElementById("size").value,
+
+color:document.getElementById("color").value
+
+});
+
+localStorage.setItem("cart", JSON.stringify(cart));
+
+alert("Ürün sepete eklendi");
+
+}
+
+</script>
+
+</body>
+</html>

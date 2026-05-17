@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ödeme - Drex Wear</title>
+
+<style>
+
+body{
+background:black;
+color:white;
+font-family:Arial;
+padding:50px;
+}
+
+.container{
+display:flex;
+gap:50px;
+flex-wrap:wrap;
+}
+
+.box{
+flex:1;
+min-width:300px;
+}
+
+h1{
+margin-bottom:30px;
+}
+
+input{
+width:100%;
+height:50px;
+margin-bottom:15px;
+padding:10px;
+background:#111;
+border:1px solid #333;
+color:white;
+}
+
+button{
+width:100%;
+height:55px;
+background:white;
+border:none;
+font-weight:bold;
+cursor:pointer;
+}
+
+.order-item{
+border-bottom:1px solid #222;
+padding:15px 0;
+}
+
+.total{
+font-size:28px;
+margin-top:20px;
+}
+
+</style>
+</head>
+<body>
+
+<h1>ÖDEME</h1>
+
+<div class="container">
+
+<!-- SOL: FORM -->
+<div class="box">
+
+<h2>Bilgiler</h2>
+
+<input placeholder="Ad Soyad">
+<input placeholder="Adres">
+<input placeholder="Telefon">
+<input placeholder="Kart No">
+<input placeholder="Son Kullanma">
+<input placeholder="CVV">
+
+<button onclick="completeOrder()">
+SİPARİŞİ TAMAMLA
+</button>
+
+</div>
+
+<!-- SAĞ: SEPET -->
+<div class="box">
+
+<h2>Sipariş Özeti</h2>
+
+<div id="orderContainer"></div>
+
+<div class="total" id="totalPrice"></div>
+
+</div>
+
+</div>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+const container = document.getElementById("orderContainer");
+
+let total = 0;
+
+cart.forEach(item=>{
+
+let price = parseInt(item.price.replace(/[^0-9]/g,""));
+total += price;
+
+container.innerHTML += `
+
+<div class="order-item">
+
+<p><b>${item.name}</b></p>
+<p>${item.price}</p>
+<p>Beden: ${item.size}</p>
+<p>Renk: ${item.color}</p>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("totalPrice").innerText =
+"Toplam: ₺" + total;
+
+function completeOrder(){
+
+if(cart.length === 0){
+alert("Sepet boş");
+return;
+}
+
+localStorage.removeItem("cart");
+
+alert("Sipariş başarıyla alındı ✔");
+
+window.location.href = "index.html";
+
+}
+
+</script>
+
+</body>
+</html>
